@@ -1,0 +1,7 @@
+{
+  "appId": "com.cricketverse.auction2027",
+  "appName": "Cricket Verse 2027",
+  "webDir": "www",
+  "backgroundColor": "#0a0c12",
+  "android": { "backgroundColor": "#0a0c12" }
+}
