@@ -3,6 +3,8 @@ on:
   push:
     branches: [android-app]
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   apk:
     runs-on: ubuntu-latest
@@ -28,3 +30,9 @@ jobs:
         with:
           name: CricketVerse2027.apk
           path: android-app/CricketVerse2027.apk
+      - name: Commit APK to branch
+        working-directory: .
+        run: |
+          mkdir -p dist && cp android-app/CricketVerse2027.apk dist/
+          git config user.name github-actions && git config user.email actions@github.com
+          git add -f dist/CricketVerse2027.apk && git commit -m "Add built APK" && git push
